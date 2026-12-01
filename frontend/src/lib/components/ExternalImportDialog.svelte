@@ -25,7 +25,7 @@
         theme_name?: string;
         mode?: string;
         edit?: boolean;
-        omarchy_theme_name?: string;
+        sigmaos_theme_name?: string;
     };
 
     let preview = $state<Preview | null>(null);
@@ -33,7 +33,7 @@
     let isApplying = $state(false);
     // edit=true imports load into the editor instead of applying.
     let isEdit = $derived(!!preview?.edit);
-    let isOmarchyInstall = $derived(!isEdit && !!preview?.omarchy_theme_name);
+    let isSigmaOSInstall = $derived(!isEdit && !!preview?.sigmaos_theme_name);
 
     onMount(() => {
         // The backend emits this on startup when a staged file is present,
@@ -100,7 +100,7 @@
     async function handleConfirm() {
         if (!preview) return;
         const edit = isEdit; // snapshot before the await nulls preview
-        const omarchyInstall = isOmarchyInstall;
+        const sigmaosInstall = isSigmaOSInstall;
         const sourceUrl = preview.source_url;
         isApplying = true;
         try {
@@ -111,7 +111,7 @@
             } else {
                 await ConfirmExternalImport(sourceUrl);
                 showToast(
-                    omarchyInstall ? 'Omarchy theme installed' : 'Applied'
+                    sigmaosInstall ? 'SigmaOS theme installed' : 'Applied'
                 );
             }
             if (preview?.source_url === sourceUrl) preview = null;
@@ -155,8 +155,8 @@
                 <h3 class="text-fg-primary text-[14px] font-semibold">
                     {isEdit
                         ? 'Open theme from web in editor?'
-                        : isOmarchyInstall
-                          ? 'Install Omarchy theme from web?'
+                        : isSigmaOSInstall
+                          ? 'Install SigmaOS theme from web?'
                           : 'Apply theme from web?'}
                 </h3>
             </div>
@@ -183,7 +183,7 @@
                 </div>
             {/if}
 
-            {#if preview.theme_name || isOmarchyInstall}
+            {#if preview.theme_name || isSigmaOSInstall}
                 <dl
                     class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-[12px]"
                 >
@@ -193,10 +193,10 @@
                             {preview.theme_name}
                         </dd>
                     {/if}
-                    {#if isOmarchyInstall}
+                    {#if isSigmaOSInstall}
                         <dt class="text-fg-dimmed">Install as</dt>
                         <dd class="text-fg-primary truncate">
-                            {preview.omarchy_theme_name}
+                            {preview.sigmaos_theme_name}
                         </dd>
                     {/if}
                 </dl>
@@ -212,8 +212,8 @@
                 {#if isEdit}
                     Aether will load these colors and wallpaper into the editor.
                     Nothing is applied until you click Apply.
-                {:else if isOmarchyInstall}
-                    Aether will create and activate this named Omarchy theme. An
+                {:else if isSigmaOSInstall}
+                    Aether will create and activate this named SigmaOS theme. An
                     existing theme with the same name will not be overwritten.
                 {:else}
                     Aether will replace your palette and background. Only apply
@@ -239,7 +239,7 @@
             >
                 {#if isEdit}
                     {isApplying ? 'Opening...' : 'Open in editor'}
-                {:else if isOmarchyInstall}
+                {:else if isSigmaOSInstall}
                     {isApplying ? 'Installing...' : 'Install and apply'}
                 {:else}
                     {isApplying ? 'Applying...' : 'Apply'}

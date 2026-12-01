@@ -1,4 +1,4 @@
-export interface OmarchyCapabilities {
+export interface SigmaOSCapabilities {
     available: boolean;
     version: string;
     themesDir: string;
@@ -7,7 +7,7 @@ export interface OmarchyCapabilities {
     overrideApps: string[];
 }
 
-const EMPTY_CAPABILITIES: OmarchyCapabilities = {
+const EMPTY_CAPABILITIES: SigmaOSCapabilities = {
     available: false,
     version: '',
     themesDir: '',
@@ -16,34 +16,34 @@ const EMPTY_CAPABILITIES: OmarchyCapabilities = {
     overrideApps: [],
 };
 
-let capabilities = $state<OmarchyCapabilities>({...EMPTY_CAPABILITIES});
+let capabilities = $state<SigmaOSCapabilities>({...EMPTY_CAPABILITIES});
 let initialized = false;
 let initialization: Promise<void> | null = null;
 
-export function getOmarchyCapabilities(): OmarchyCapabilities {
+export function getSigmaOSCapabilities(): SigmaOSCapabilities {
     return capabilities;
 }
 
-export function getOmarchyAvailable(): boolean {
+export function getSigmaOSAvailable(): boolean {
     return capabilities.available;
 }
 
-export async function refreshOmarchyCapabilities(): Promise<void> {
+export async function refreshSigmaOSCapabilities(): Promise<void> {
     try {
-        const {GetOmarchyCapabilities} = await import(
+        const {GetSigmaOSCapabilities} = await import(
             '../../../wailsjs/go/main/App'
         );
-        capabilities = await GetOmarchyCapabilities();
+        capabilities = await GetSigmaOSCapabilities();
     } catch {
         capabilities = {...EMPTY_CAPABILITIES};
     }
     initialized = true;
 }
 
-export function initOmarchyCapabilities(): Promise<void> {
+export function initSigmaOSCapabilities(): Promise<void> {
     if (initialized) return Promise.resolve();
     if (!initialization) {
-        initialization = refreshOmarchyCapabilities().finally(() => {
+        initialization = refreshSigmaOSCapabilities().finally(() => {
             initialization = null;
         });
     }

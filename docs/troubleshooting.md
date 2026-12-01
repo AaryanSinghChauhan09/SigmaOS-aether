@@ -19,24 +19,24 @@ sudo pacman -S webkit2gtk
 
 ## Theme Not Applying
 
-On Omarchy:
+On SigmaOS:
 
-1. Check `~/.config/omarchy/themes/aether/` for `.aether-managed` and `colors.toml`.
-2. Check the active theme with `cat ~/.local/state/omarchy/current/theme.name`.
-3. Run `omarchy theme set aether` and inspect the reported error.
+1. Check `~/.config/sigmaos/themes/aether/` for `.aether-managed` and `colors.toml`.
+2. Check the active theme with `cat ~/.local/state/sigmaos/current/theme.name`.
+3. Run `sigmaos theme set aether` and inspect the reported error.
 
-Without Omarchy, check `~/.config/aether/theme/` and the integration steps in the [standalone guide](standalone.md).
+Without SigmaOS, check `~/.config/aether/theme/` and the integration steps in the [standalone guide](standalone.md).
 
 ## Shell Selector Not Opening
 
 ```bash
-omarchy plugin list
-omarchy-shell shell rescanPlugins
-omarchy plugin enable aether.wallpapers
-omarchy plugin enable aether.blueprints
+sigmaos plugin list
+sigmaos-shell shell rescanPlugins
+sigmaos plugin enable aether.wallpapers
+sigmaos plugin enable aether.blueprints
 ```
 
-Reinstall missing plugins with `aether-install-omarchy-plugins`.
+Reinstall missing plugins with `aether-install-sigmaos-plugins`.
 
 ## Colors Look Wrong
 

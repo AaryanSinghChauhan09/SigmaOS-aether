@@ -69,12 +69,12 @@ func runHandleURL(args []string, templatesFS embed.FS) int {
 	if v := strings.ToLower(q.Get("edit")); v == "true" || v == "1" || v == "yes" {
 		imp.Edit = true
 	}
-	if v := q.Get("as_omarchy_theme"); v != "" {
-		if !theme.ValidOmarchyThemeName(v) {
-			fmt.Fprintf(os.Stderr, "Error: as_omarchy_theme must match [A-Za-z0-9][A-Za-z0-9_.-]* (got %q)\n", v)
+	if v := q.Get("as_sigmaos_theme"); v != "" {
+		if !theme.ValidSigmaOSThemeName(v) {
+			fmt.Fprintf(os.Stderr, "Error: as_sigmaos_theme must match [A-Za-z0-9][A-Za-z0-9_.-]* (got %q)\n", v)
 			return 1
 		}
-		imp.OmarchyThemeName = strings.ToLower(v)
+		imp.SigmaOSThemeName = strings.ToLower(v)
 	}
 	if q.Get("external_theme") != "" && q.Get("colors") != "" {
 		fmt.Fprintln(os.Stderr, "Error: external_theme and colors cannot be combined")
@@ -174,12 +174,12 @@ func runSilentURLApply(imp *pending.Import, templatesFS embed.FS) int {
 	}
 
 	writer := theme.NewWriter(templatesFS, "templates")
-	if imp.OmarchyThemeName != "" {
-		if err := writer.InstallOmarchyTheme(state, theme.DefaultApplySettings(), imp.OmarchyThemeName); err != nil {
-			fmt.Fprintf(os.Stderr, "Error: install Omarchy theme: %v\n", err)
+	if imp.SigmaOSThemeName != "" {
+		if err := writer.InstallSigmaOSTheme(state, theme.DefaultApplySettings(), imp.SigmaOSThemeName); err != nil {
+			fmt.Fprintf(os.Stderr, "Error: install SigmaOS theme: %v\n", err)
 			return 1
 		}
-		fmt.Printf("Installed and activated Omarchy theme %q\n", imp.OmarchyThemeName)
+		fmt.Printf("Installed and activated SigmaOS theme %q\n", imp.SigmaOSThemeName)
 		return 0
 	}
 

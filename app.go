@@ -19,7 +19,7 @@ import (
 	"aether/internal/favorites"
 	"aether/internal/githubsource"
 	"aether/internal/icontheme"
-	"aether/internal/omarchy"
+	"aether/internal/sigmaos"
 	"aether/internal/platform"
 	"aether/internal/template"
 	"aether/internal/theme"
@@ -446,12 +446,12 @@ func (a *App) SaveAndApplyTheme(req SaveAndApplyThemeRequest) (*theme.ApplyResul
 		state.AppOverrides = make(map[string]map[string]string)
 	}
 
-	isOmarchy := theme.IsOmarchyInstalled()
+	isSigmaOS := theme.IsSigmaOSInstalled()
 	targetDir := filepath.Join(platform.SavedThemesDir(), name)
-	if isOmarchy {
-		targetDir = filepath.Join(omarchy.UserThemesDir(), name)
-		if !req.UpdateExisting && omarchy.ThemeExists(name) {
-			return nil, fmt.Errorf("Omarchy theme %q already exists", name)
+	if isSigmaOS {
+		targetDir = filepath.Join(sigmaos.UserThemesDir(), name)
+		if !req.UpdateExisting && sigmaos.ThemeExists(name) {
+			return nil, fmt.Errorf("SigmaOS theme %q already exists", name)
 		}
 	}
 	if _, err := os.Stat(targetDir); err == nil {
@@ -461,8 +461,8 @@ func (a *App) SaveAndApplyTheme(req SaveAndApplyThemeRequest) (*theme.ApplyResul
 	} else if !os.IsNotExist(err) {
 		return nil, fmt.Errorf("check theme folder: %w", err)
 	}
-	if isOmarchy {
-		return a.writer.SaveAndApplyOmarchyTheme(state, req.Settings, name)
+	if isSigmaOS {
+		return a.writer.SaveAndApplySigmaOSTheme(state, req.Settings, name)
 	}
 	if err := a.writer.GenerateOnly(state, req.Settings, targetDir); err != nil {
 		return nil, fmt.Errorf("save theme: %w", err)
@@ -473,12 +473,12 @@ func (a *App) SaveAndApplyTheme(req SaveAndApplyThemeRequest) (*theme.ApplyResul
 // ThemeFolderExists checks the output adapter's destination for a saved theme.
 func (a *App) ThemeFolderExists(name string) bool {
 	name = strings.ToLower(strings.TrimSpace(name))
-	if !theme.ValidOmarchyThemeName(name) {
+	if !theme.ValidSigmaOSThemeName(name) {
 		return false
 	}
 	root := platform.SavedThemesDir()
-	if omarchy.IsInstalled() {
-		root = omarchy.UserThemesDir()
+	if sigmaos.IsInstalled() {
+		root = sigmaos.UserThemesDir()
 	}
 	info, err := os.Stat(filepath.Join(root, name))
 	return err == nil && info.IsDir()
@@ -508,7 +508,7 @@ func (a *App) ApplyWallpaperOnly(path string) error {
 	if err := wallpaper.ValidateImageFile(path); err != nil {
 		return err
 	}
-	return omarchy.SetBackground(path)
+	return sigmaos.SetBackground(path)
 }
 
 // ClearTheme removes the Aether theme and reverts to the default.
@@ -1011,31 +1011,31 @@ func (a *App) IsPreviewCached(path string) bool {
 }
 
 // ---------------------------------------------------------------------------
-// Omarchy Themes
+// SigmaOS Themes
 // ---------------------------------------------------------------------------
 
-// LoadOmarchyThemes discovers all installed Omarchy themes.
-func (a *App) LoadOmarchyThemes() ([]omarchy.Theme, error) {
-	return omarchy.LoadAllThemes()
+// LoadSigmaOSThemes discovers all installed SigmaOS themes.
+func (a *App) LoadSigmaOSThemes() ([]sigmaos.Theme, error) {
+	return sigmaos.LoadAllThemes()
 }
 
-// ApplyOmarchyThemeByName activates an existing theme through Omarchy without
+// ApplySigmaOSThemeByName activates an existing theme through SigmaOS without
 // processing it through Aether templates.
-func (a *App) ApplyOmarchyThemeByName(name string) error {
-	if !omarchy.ThemeExists(name) {
-		return fmt.Errorf("Omarchy theme %q is available for editing only", name)
+func (a *App) ApplySigmaOSThemeByName(name string) error {
+	if !sigmaos.ThemeExists(name) {
+		return fmt.Errorf("SigmaOS theme %q is available for editing only", name)
 	}
-	return omarchy.ActivateTheme(name, "")
+	return sigmaos.ActivateTheme(name, "")
 }
 
-// IsOmarchyInstalled returns true if the current system has Omarchy.
-func (a *App) IsOmarchyInstalled() bool {
-	return omarchy.IsInstalled()
+// IsSigmaOSInstalled returns true if the current system has SigmaOS.
+func (a *App) IsSigmaOSInstalled() bool {
+	return sigmaos.IsInstalled()
 }
 
-// GetOmarchyCapabilities returns native Omarchy availability and state.
-func (a *App) GetOmarchyCapabilities() omarchy.Capabilities {
-	return omarchy.DetectCapabilities()
+// GetSigmaOSCapabilities returns native SigmaOS availability and state.
+func (a *App) GetSigmaOSCapabilities() sigmaos.Capabilities {
+	return sigmaos.DetectCapabilities()
 }
 
 // ---------------------------------------------------------------------------
@@ -1166,7 +1166,7 @@ type ExportThemeRequest struct {
 	AdditionalImages []string                     `json:"additionalImages"`
 	ExtendedColors   map[string]string            `json:"extendedColors"`
 	NativeColors     map[string]string            `json:"nativeColors"`
-	InstallToOmarchy bool                         `json:"installToOmarchy"`
+	InstallToSigmaOS bool                         `json:"installToSigmaOS"`
 	AppOverrides     map[string]map[string]string `json:"appOverrides"`
 	IconTheme        icontheme.Selection          `json:"iconTheme"`
 }
@@ -1182,11 +1182,11 @@ var allExportableApps = map[string]bool{
 
 // ExportTheme exports the current theme to a user-chosen directory.
 func (a *App) ExportTheme(req ExportThemeRequest) (string, error) {
-	// Sanitize the user-typed name. Omarchy's menu chokes on spaces and
+	// Sanitize the user-typed name. SigmaOS's menu chokes on spaces and
 	// punctuation when selecting an entry, so the directory and symlink
-	// names need to be a slug regardless of installToOmarchy — the
+	// names need to be a slug regardless of installToSigmaOS — the
 	// resulting export folder is also more portable that way.
-	slug := omarchy.SlugifyThemeName(req.Name)
+	slug := sigmaos.SlugifyThemeName(req.Name)
 	if slug == "" {
 		return "", fmt.Errorf("theme name must contain letters or digits")
 	}
@@ -1197,17 +1197,17 @@ func (a *App) ExportTheme(req ExportThemeRequest) (string, error) {
 	if err != nil || dir == "" {
 		return "", fmt.Errorf("export cancelled")
 	}
-	isOmarchy := theme.IsOmarchyInstalled()
+	isSigmaOS := theme.IsSigmaOSInstalled()
 	linkPath := ""
-	if req.InstallToOmarchy && isOmarchy {
-		if omarchy.ThemeExists(slug) {
-			return "", fmt.Errorf("Omarchy theme %q already exists", slug)
+	if req.InstallToSigmaOS && isSigmaOS {
+		if sigmaos.ThemeExists(slug) {
+			return "", fmt.Errorf("SigmaOS theme %q already exists", slug)
 		}
-		linkPath = filepath.Join(platform.OmarchyThemesDir(), slug)
+		linkPath = filepath.Join(platform.SigmaOSThemesDir(), slug)
 		if _, err := os.Lstat(linkPath); err == nil {
-			return "", fmt.Errorf("Omarchy theme %q already exists", slug)
+			return "", fmt.Errorf("SigmaOS theme %q already exists", slug)
 		} else if !os.IsNotExist(err) {
-			return "", fmt.Errorf("inspect Omarchy theme %q: %w", slug, err)
+			return "", fmt.Errorf("inspect SigmaOS theme %q: %w", slug, err)
 		}
 	}
 
@@ -1253,10 +1253,10 @@ func (a *App) ExportTheme(req ExportThemeRequest) (string, error) {
 		ExcludedApps:  excluded,
 	}
 
-	exportDir := filepath.Join(dir, "omarchy-"+slug+"-theme")
+	exportDir := filepath.Join(dir, "sigmaos-"+slug+"-theme")
 	var exportErr error
-	if isOmarchy {
-		exportErr = a.writer.GenerateOmarchyV4Only(state, settings, exportDir)
+	if isSigmaOS {
+		exportErr = a.writer.GenerateSigmaOSV4Only(state, settings, exportDir)
 	} else {
 		exportErr = a.writer.GenerateOnly(state, settings, exportDir)
 	}
@@ -1264,14 +1264,14 @@ func (a *App) ExportTheme(req ExportThemeRequest) (string, error) {
 		return "", fmt.Errorf("export failed: %w", exportErr)
 	}
 
-	if req.InstallToOmarchy && isOmarchy {
+	if req.InstallToSigmaOS && isSigmaOS {
 		if err := platform.EnsureDir(filepath.Dir(linkPath)); err != nil {
-			return "", fmt.Errorf("create Omarchy themes directory: %w", err)
+			return "", fmt.Errorf("create SigmaOS themes directory: %w", err)
 		}
 		if err := os.Symlink(exportDir, linkPath); err != nil {
-			return "", fmt.Errorf("install Omarchy theme: %w", err)
+			return "", fmt.Errorf("install SigmaOS theme: %w", err)
 		}
-		log.Printf("Installed as Omarchy theme: %s -> %s", linkPath, exportDir)
+		log.Printf("Installed as SigmaOS theme: %s -> %s", linkPath, exportDir)
 	}
 
 	return exportDir, nil
@@ -1422,7 +1422,7 @@ func (a *App) GetTemplateColors() map[string][]string {
 
 	for _, f := range files {
 		appName := theme.GetAppNameFromFileName(f)
-		if omarchy.IsInstalled() && !theme.SupportsOmarchyOverride(appName) {
+		if sigmaos.IsInstalled() && !theme.SupportsSigmaOSOverride(appName) {
 			continue
 		}
 		content, err := template.ReadTemplate(EmbeddedTemplates, "templates", f)

@@ -25,15 +25,15 @@ sudo apt-get install -f
 
 The `.deb` package includes the `aether` binary and pulls in required runtime dependencies automatically.
 
-## Omarchy Shell Selectors
+## SigmaOS Shell Selectors
 
-On Omarchy, install the native wallpaper and blueprint selectors after installing Aether:
+On SigmaOS, install the native wallpaper and blueprint selectors after installing Aether:
 
 ```bash
-aether-install-omarchy-plugins
+aether-install-sigmaos-plugins
 ```
 
-Source builds install them automatically with `make install`, or separately with `make install-omarchy-plugins`. See [Omarchy shell plugins](quickshell.md) for keybinds and controls.
+Source builds install them automatically with `make install`, or separately with `make install-sigmaos-plugins`. See [SigmaOS shell plugins](quickshell.md) for keybinds and controls.
 
 ## macOS
 

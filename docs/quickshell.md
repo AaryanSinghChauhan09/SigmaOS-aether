@@ -1,35 +1,35 @@
-# Omarchy shell plugins
+# SigmaOS shell plugins
 
-Open Aether's wallpaper and blueprint selectors inside the native Omarchy shell. The plugins use Omarchy colors, lifecycle, keyboard focus, and plugin registry while the `aether` CLI supplies palettes and themes.
+Open Aether's wallpaper and blueprint selectors inside the native SigmaOS shell. The plugins use SigmaOS colors, lifecycle, keyboard focus, and plugin registry while the `aether` CLI supplies palettes and themes.
 
 ## Install
 
 Package installs include a helper:
 
 ```bash
-aether-install-omarchy-plugins
+aether-install-sigmaos-plugins
 ```
 
 For a source checkout:
 
 ```bash
-make install-omarchy-plugins
+make install-sigmaos-plugins
 ```
 
-The installer validates both manifests, writes them to `~/.config/omarchy/plugins/`, and enables them when `omarchy-shell` is running. It refuses to replace a plugin directory that is not marked as Aether-managed.
+The installer validates both manifests, writes them to `~/.config/sigmaos/plugins/`, and enables them when `sigmaos-shell` is running. It refuses to replace a plugin directory that is not marked as Aether-managed.
 
 ## Open
 
 ```bash
-omarchy-shell shell toggle aether.wallpapers '{}'
-omarchy-shell shell toggle aether.blueprints '{}'
+sigmaos-shell shell toggle aether.wallpapers '{}'
+sigmaos-shell shell toggle aether.blueprints '{}'
 ```
 
 Example Hyprland keybinds:
 
 ```conf
-bind = SUPER, W, exec, omarchy-shell shell toggle aether.wallpapers '{}'
-bind = SUPER, B, exec, omarchy-shell shell toggle aether.blueprints '{}'
+bind = SUPER, W, exec, sigmaos-shell shell toggle aether.wallpapers '{}'
+bind = SUPER, B, exec, sigmaos-shell shell toggle aether.blueprints '{}'
 ```
 
 ## Wallpaper Selector
@@ -73,7 +73,7 @@ The plugin calls `aether --list-blueprints --json` and `aether --apply-blueprint
 ## Plugin Files
 
 ```text
-~/.config/omarchy/plugins/
+~/.config/sigmaos/plugins/
 |-- aether.wallpapers/
 |   |-- manifest.json
 |   |-- shell.qml
@@ -84,12 +84,12 @@ The plugin calls `aether --list-blueprints --json` and `aether --apply-blueprint
     `-- Blueprints.qml
 ```
 
-Omarchy watches this directory. To force a refresh:
+SigmaOS watches this directory. To force a refresh:
 
 ```bash
-omarchy-shell shell rescanPlugins
-omarchy plugin enable aether.wallpapers
-omarchy plugin enable aether.blueprints
+sigmaos-shell shell rescanPlugins
+sigmaos plugin enable aether.wallpapers
+sigmaos plugin enable aether.blueprints
 ```
 
 ## Troubleshooting
@@ -97,9 +97,9 @@ omarchy plugin enable aether.blueprints
 Check discovery and state:
 
 ```bash
-omarchy plugin list
-omarchy plugin validate ~/.config/omarchy/plugins/aether.wallpapers
-omarchy plugin validate ~/.config/omarchy/plugins/aether.blueprints
+sigmaos plugin list
+sigmaos plugin validate ~/.config/sigmaos/plugins/aether.wallpapers
+sigmaos plugin validate ~/.config/sigmaos/plugins/aether.blueprints
 ```
 
 If a selector opens but reports that an Aether command failed, verify that `aether` on `PATH` is the current build with `aether --version`.

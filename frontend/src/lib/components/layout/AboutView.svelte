@@ -21,8 +21,8 @@
             description: 'Latest release notes and downloads',
         },
         {
-            label: 'Omarchy',
-            url: 'https://omarchy.org',
+            label: 'SigmaOS',
+            url: 'https://sigmaos.org',
             description: 'The Linux desktop Aether is built for',
         },
     ];

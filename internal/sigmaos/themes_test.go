@@ -1,4 +1,4 @@
-package omarchy
+package sigmaos
 
 import (
 	"os"
@@ -23,8 +23,8 @@ func TestThemeSearchDirsExtraDirsFirst(t *testing.T) {
 
 	home, _ := os.UserHomeDir()
 	expectedDefaults := []string{
-		filepath.Join(home, ".config", "omarchy", "themes"),
-		filepath.Join("/usr/share/omarchy", "themes"),
+		filepath.Join(home, ".config", "sigmaos", "themes"),
+		filepath.Join("/usr/share/sigmaos", "themes"),
 		filepath.Join(home, ".config", "themes"),
 	}
 	for i, want := range expectedDefaults {
@@ -112,13 +112,13 @@ bright_cyan = "#add8e6"
 
 func TestLoadAllThemesComposesNativeOverlay(t *testing.T) {
 	home := t.TempDir()
-	omarchyRoot := t.TempDir()
+	sigmaosRoot := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("OMARCHY_PATH", omarchyRoot)
+	t.Setenv("SIGMAOS_PATH", sigmaosRoot)
 	t.Setenv(extraThemeDirsEnv, "")
 
-	stock := filepath.Join(omarchyRoot, "themes", "native")
-	user := filepath.Join(home, ".config", "omarchy", "themes", "native")
+	stock := filepath.Join(sigmaosRoot, "themes", "native")
+	user := filepath.Join(home, ".config", "sigmaos", "themes", "native")
 	for _, dir := range []string{filepath.Join(stock, "backgrounds"), filepath.Join(user, "backgrounds")} {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
@@ -192,9 +192,9 @@ hyprland_active_border = "45deg #ff0000 #0000ff"
 func TestLoadAllThemesSkipsInvalidSymlinkTargets(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("OMARCHY_PATH", t.TempDir())
+	t.Setenv("SIGMAOS_PATH", t.TempDir())
 	t.Setenv(extraThemeDirsEnv, "")
-	userRoot := filepath.Join(home, ".config", "omarchy", "themes")
+	userRoot := filepath.Join(home, ".config", "sigmaos", "themes")
 	if err := os.MkdirAll(userRoot, 0o755); err != nil {
 		t.Fatal(err)
 	}

@@ -1,4 +1,4 @@
-package omarchy
+package sigmaos
 
 import "testing"
 

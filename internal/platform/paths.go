@@ -66,14 +66,14 @@ func CustomDir() string {
 	return filepath.Join(ConfigDir(), "custom")
 }
 
-// OmarchyThemesDir returns Omarchy's native ~/.config/omarchy/themes path.
-func OmarchyThemesDir() string {
-	return filepath.Join(homeDir(), ".config", "omarchy", "themes")
+// SigmaOSThemesDir returns SigmaOS's native ~/.config/sigmaos/themes path.
+func SigmaOSThemesDir() string {
+	return filepath.Join(homeDir(), ".config", "sigmaos", "themes")
 }
 
-// OmarchyThemeDir returns ~/.config/omarchy/themes/aether.
-func OmarchyThemeDir() string {
-	return filepath.Join(OmarchyThemesDir(), "aether")
+// SigmaOSThemeDir returns ~/.config/sigmaos/themes/aether.
+func SigmaOSThemeDir() string {
+	return filepath.Join(SigmaOSThemesDir(), "aether")
 }
 
 // WallpaperDir returns ~/Wallpapers, the default local scan directory.

@@ -6,14 +6,14 @@ import (
 	"os"
 	"path/filepath"
 
-	"aether/internal/omarchy"
+	"aether/internal/sigmaos"
 	"aether/internal/platform"
 	"aether/internal/wallpaper"
 )
 
-// IsOmarchyInstalled reports whether the public Omarchy CLI is available.
-func IsOmarchyInstalled() bool {
-	return omarchy.IsInstalled()
+// IsSigmaOSInstalled reports whether the public SigmaOS CLI is available.
+func IsSigmaOSInstalled() bool {
+	return sigmaos.IsInstalled()
 }
 
 // HandleLightModeMarker creates or removes the light.mode marker file in
@@ -52,7 +52,7 @@ func IsImageFile(path string) bool {
 }
 
 // ClearTheme removes Aether's standalone override and restores the last native
-// Omarchy theme that was active before an Aether-managed theme.
+// SigmaOS theme that was active before an Aether-managed theme.
 func ClearTheme() error {
 	if err := RetireLegacyGTKStylesheets(); err != nil {
 		return fmt.Errorf("retire legacy GTK stylesheets: %w", err)
@@ -64,8 +64,8 @@ func ClearTheme() error {
 		log.Printf("Warning: could not delete theme override CSS: %v", err)
 	}
 
-	if !IsOmarchyInstalled() {
+	if !IsSigmaOSInstalled() {
 		return nil
 	}
-	return omarchy.RevertTheme()
+	return sigmaos.RevertTheme()
 }
