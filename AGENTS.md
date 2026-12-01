@@ -1,4 +1,7 @@
-# AGENTS.md — $d
+# AGENTS.md — SigmaOS-aether
+
+SigmaOS component: **SigmaOS-aether**.
+
 
 Machine-readable rules for AI agents working in this repository.
 
