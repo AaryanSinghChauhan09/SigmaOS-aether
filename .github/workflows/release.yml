@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build-linux:
@@ -100,6 +102,13 @@ jobs:
 
           dpkg-deb --build "${PKG_DIR}"
           mv "${PKG_DIR}.deb" "build/bin/"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            build/bin/aether-linux-${{ matrix.arch }}
+            build/bin/aether_*.deb
 
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
