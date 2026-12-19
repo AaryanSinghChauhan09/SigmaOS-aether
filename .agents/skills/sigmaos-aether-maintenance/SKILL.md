@@ -1,6 +1,6 @@
 ---
 name: sigmaos-aether-maintenance
-description: Maintain SigmaOS-aether (sigmaos): Maintain SigmaOS-aether implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-aether (sigmaos): Maintain SigmaOS-aether implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-aether Maintenance & Parity Skill
