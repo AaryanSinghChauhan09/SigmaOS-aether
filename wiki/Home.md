@@ -1,6 +1,6 @@
 # SigmaOS-aether
 
-SigmaOS -aether component.
+<p align="center">.
 
 ## Overview
 
