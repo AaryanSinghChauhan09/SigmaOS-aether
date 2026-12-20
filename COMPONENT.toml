@@ -1,5 +1,6 @@
 [component]
 name = "aether"
+description = "<p align=\"center\">"
 id = "sigmaos-aether"
 kind = "component"
 license = "GPL-3.0-or-later"
