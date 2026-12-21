@@ -1,6 +1,6 @@
 # SigmaOS-aether Component Wiki
 
-SigmaOS SigmaOS-aether component
+Aether - visual theming app: wallpaper color extraction (median-cut palette) applied as desktop-wide themes (Wails)
 
 ## Overview
 
