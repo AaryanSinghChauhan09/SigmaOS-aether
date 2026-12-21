@@ -7,17 +7,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-aether
-- **Description:** (no description)
+- **Description:** <p align="center">
 - **Implementation:** No source files detected (meta/docs only)
 - **Language:** shell · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** chore: regenerate agent skills and rules from canonical generator (2026-12-20)
+- **Last commit:** docs(component): replace templated COMPONENT.toml description with real component description (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-aether.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 3
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** —
