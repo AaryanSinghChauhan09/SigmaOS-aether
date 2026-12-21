@@ -158,7 +158,7 @@ From `frontend/`, run `npm ci`, `npm run check`, `npm test`, and `npm run build`
 
 ## Complementary Projects
 
-- [sigmaos-theme-hook](https://github.com/AaryanSinghChauhan09/sigmaos-theme-hook) - A clean solution to extend your SigmaOS theme to other apps.
+- [sigmaos-theme-hook](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-gtk) - A clean solution to extend your SigmaOS theme to other apps.
 - [waybar-themes](https://github.com/HANCORE-linux/waybar-themes) - Waybar themes by HANCORE.
 
 ## Contributing
@@ -181,5 +181,5 @@ Related SigmaOS **sigmaos** repositories:
 - [SigmaOS-aether.nvim](https://github.com/AaryanSinghChauhan09/SigmaOS-aether.nvim) — SigmaOS-aether.nvim
 - [SigmaOS-amiga-screensaver](https://github.com/AaryanSinghChauhan09/SigmaOS-amiga-screensaver) — SigmaOS-amiga-screensaver
 - [SigmaOS-app-env](https://github.com/AaryanSinghChauhan09/SigmaOS-app-env) — SigmaOS-app-env
-- [SigmaOS-archs](https://github.com/AaryanSinghChauhan09/SigmaOS-archs) — SigmaOS-archs
+- [SigmaOS-archs](https://github.com/AaryanSinghChauhan09/SigmaOS-arch) — SigmaOS-archs
 - [SigmaOS-audio-tuner](https://github.com/AaryanSinghChauhan09/SigmaOS-audio-tuner) — SigmaOS-audio-tuner
