@@ -163,7 +163,7 @@ From `frontend/`, run `npm ci`, `npm run check`, `npm test`, and `npm run build`
 
 ## Contributing
 
-See [CLAUDE.md](CLAUDE.md) for architecture details.
+See [docs/CLAUDE.md](docs/CLAUDE.md) for architecture details.
 
 ## License
 
