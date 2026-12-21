@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -aether component
+- **Description:** Aether - visual theming app: wallpaper color extraction (median-cut palette) applied as desktop-wide themes (Wails)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `aether` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
