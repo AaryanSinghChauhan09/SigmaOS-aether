@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-aether
 - **Description:** <p align="center">
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** 4 shell script(s), ~371 LOC
 - **Language:** shell · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** docs: fix broken local links and missing referenced files (2026-12-21)
+- **Last commit:** docs: fix relative links to LICENSE/examples (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
