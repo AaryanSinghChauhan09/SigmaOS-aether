@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `aether` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** No dedicated test suite detected
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `TypeScript/JavaScript` (`package.json`, `go.mod`, `Makefile`)
 - **Codebase Footprint:** 218 source file(s), 36840 non-empty LOC, 19 dedicated test file(s), Unit/Inline Tests: Yes
 - **CI Workflows:** `aur.yml`, `codeql.yml`, `release.yml`
