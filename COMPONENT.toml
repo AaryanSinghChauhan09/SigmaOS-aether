@@ -1,6 +1,6 @@
 [component]
 name = "aether"
-description = "SigmaOS-aether — Desktop/UI component for SigmaOS."
+description = "Aether - visual theming app: wallpaper color extraction (median-cut palette) applied as desktop-wide themes (Wails)"
 id = "sigmaos-aether"
 kind = "component"
 license = "GPL-3.0-or-later"

@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-aether
-- **Description:** SigmaOS-aether — Desktop/UI component for SigmaOS.
+- **Description:** Aether - visual theming app: wallpaper color extraction (median-cut palette) applied as desktop-wide themes (Wails)
 - **Implementation:** 4 shell script(s), ~371 LOC
 - **Language:** shell · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** docs(skill): sync skills/ mirror with filled .agents status (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
