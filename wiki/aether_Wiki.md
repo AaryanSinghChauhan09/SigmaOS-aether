@@ -6,7 +6,7 @@ Aether - visual theming app: wallpaper color extraction (median-cut palette) app
 
 SigmaOS-aether is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-aether`
 
 **Depends on:** (none)
 
