@@ -1,5 +1,5 @@
 [component]
-name = "aether"
+name = "SigmaOS-aether"
 description = "Aether - visual theming app: wallpaper color extraction (median-cut palette) applied as desktop-wide themes (Wails)"
 id = "sigmaos-aether"
 kind = "component"
