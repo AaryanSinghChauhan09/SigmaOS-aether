@@ -167,7 +167,7 @@ See [docs/CLAUDE.md](docs/CLAUDE.md) for architecture details.
 
 ## License
 
-MIT - Created by [Bjarne Overli](https://x.com/iamdothash)
+GPL-3.0-or-later. Created by [Bjarne Overli](https://x.com/iamdothash) — upstream theme attribution retained.
 ## Documentation
 
 Wiki documentation is available in the SigmaOS Wiki Staging repository:
